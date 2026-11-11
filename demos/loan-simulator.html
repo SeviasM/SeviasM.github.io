@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="description" content="An educational, browser-based Monte Carlo loan portfolio loss simulation.">
+    <title>Loan Risk Simulator — Sevias Mbudaya</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Doto:wght@700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="demo.css">
+    <script src="loan-simulator.js" defer></script>
+  </head>
+  <body>
+    <header class="demo-topbar">
+      <div class="demo-wrap demo-topbar-inner">
+        <a class="demo-brand" href="../index.html"><span class="demo-mark">SM</span> Sevias Mbudaya<span aria-hidden="true">.</span></a>
+        <a class="back-link" href="../index.html#work">← Back to portfolio</a>
+      </div>
+    </header>
+    <main class="demo-wrap demo-main">
+      <div class="demo-heading">
+        <div>
+          <p class="demo-eyebrow">MONTE CARLO · EDUCATIONAL DEMO</p>
+          <h1>Explore portfolio<br>loss scenarios<span style="color:#548cff">.</span></h1>
+        </div>
+        <p>Adjust the sample loan assumptions and simulate possible portfolio losses. Change one input and run it again to explore the impact.</p>
+      </div>
+      <div class="demo-banner"><strong>Illustrative model:</strong> each loan defaults independently with its entered probability; a default loses principal × (1 − recovery rate). This is not financial advice or the project’s Flask backend.</div>
+      <div class="sim-layout">
+        <section class="panel" aria-labelledby="loan-inputs-heading">
+          <h2 class="panel-title" id="loan-inputs-heading">Sample loan portfolio</h2>
+          <p class="panel-subtitle">Amounts are illustrative USD values. Edit assumptions before running.</p>
+          <div class="loan-table-wrap">
+            <table class="loan-table">
+              <thead><tr><th scope="col">LOAN</th><th scope="col">BALANCE ($)</th><th scope="col">DEFAULT (%)</th><th scope="col">RECOVERY (%)</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">A-101</th><td><input aria-label="A-101 balance" class="loan-amount" type="number" min="1" value="12000"></td><td><input aria-label="A-101 default probability" class="loan-pd" type="number" min="0" max="100" step="0.1" value="2.5"></td><td><input aria-label="A-101 recovery rate" class="loan-recovery" type="number" min="0" max="100" step="0.1" value="60"></td></tr>
+                <tr><th scope="row">A-102</th><td><input aria-label="A-102 balance" class="loan-amount" type="number" min="1" value="8500"></td><td><input aria-label="A-102 default probability" class="loan-pd" type="number" min="0" max="100" step="0.1" value="4"></td><td><input aria-label="A-102 recovery rate" class="loan-recovery" type="number" min="0" max="100" step="0.1" value="45"></td></tr>
+                <tr><th scope="row">A-103</th><td><input aria-label="A-103 balance" class="loan-amount" type="number" min="1" value="15000"></td><td><input aria-label="A-103 default probability" class="loan-pd" type="number" min="0" max="100" step="0.1" value="1.8"></td><td><input aria-label="A-103 recovery rate" class="loan-recovery" type="number" min="0" max="100" step="0.1" value="70"></td></tr>
+                <tr><th scope="row">A-104</th><td><input aria-label="A-104 balance" class="loan-amount" type="number" min="1" value="6000"></td><td><input aria-label="A-104 default probability" class="loan-pd" type="number" min="0" max="100" step="0.1" value="6"></td><td><input aria-label="A-104 recovery rate" class="loan-recovery" type="number" min="0" max="100" step="0.1" value="35"></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="loan-controls">
+            <label for="simulation-count">Simulation scenarios<select id="simulation-count"><option value="1000">1,000</option><option value="5000" selected>5,000</option><option value="20000">20,000</option></select></label>
+            <span class="risk-metric"><span>Total exposure</span><strong id="total-exposure">$41,500</strong></span>
+            <button type="button" class="demo-button" id="run-simulation">Run simulation <span aria-hidden="true">↗</span></button>
+          </div>
+          <p class="risk-warning">Assumes fixed inputs and independent loan defaults. No correlation, uncertainty in recovery, timing, or other real-world factors are modeled.</p>
+        </section>
+        <section class="panel" aria-labelledby="results-heading" aria-live="polite">
+          <h2 class="panel-title" id="results-heading">Simulation results</h2>
+          <p class="panel-subtitle" id="run-summary">Run the simulation to generate a fresh set of scenarios.</p>
+          <div class="metric-grid">
+            <div class="risk-metric"><span>Mean loss</span><strong id="mean-loss">—</strong></div>
+            <div class="risk-metric"><span>Median loss</span><strong id="median-loss">—</strong></div>
+            <div class="risk-metric"><span>95% VaR</span><strong id="var-95">—</strong></div>
+            <div class="risk-metric"><span>99% VaR</span><strong id="var-99">—</strong></div>
+          </div>
+          <div class="chart-heading"><span>Portfolio loss distribution</span><span>Sample count by loss range</span></div>
+          <div class="loss-chart" id="loss-chart" role="img" aria-label="Simulation loss distribution, run simulation to populate"></div>
+          <div class="chart-axis"><span id="chart-min">$0</span><span>Portfolio loss (USD)</span><span id="chart-max">$0</span></div>
+          <p class="run-feedback" id="run-feedback" role="status"></p>
+        </section>
+      </div>
+      <footer class="demo-footer"><span>Browser-side educational simulation · not financial advice</span><a href="https://github.com/SeviasM/Loss-Calculation-using-monte-carlo" target="_blank" rel="noreferrer">View project source ↗</a></footer>
+    </main>
+  </body>
+</html>

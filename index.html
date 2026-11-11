@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="description" content="The portfolio of Sevias Munashe Mbudaya — mobile development, data analysis, and thoughtful software prototypes.">
+    <title>Sevias Munashe Mbudaya — Developer Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Doto:wght@700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="topbar">
+      <div class="wrap topbar-inner">
+        <a class="brand" href="#top" aria-label="Sevias Mbudaya home">
+          <span class="brand-mark" aria-hidden="true">SM</span>
+          <span>Sevias Mbudaya<span class="brand-period">.</span></span>
+        </a>
+        <nav class="main-nav" aria-label="Main navigation">
+          <a href="#work">Selected work</a>
+          <a href="#about">About</a>
+          <a class="nav-contact" href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
+        </nav>
+        <div class="theme-switch" role="group" aria-label="Choose a color theme">
+          <button type="button" data-set-theme="light" aria-pressed="true" aria-label="Light theme">L</button>
+          <button type="button" data-set-theme="dark" aria-pressed="false" aria-label="Dark theme">D</button>
+          <button type="button" data-set-theme="blue" aria-pressed="false" aria-label="Blue theme">B</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero wrap" id="top" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">DEVELOPER · MOBILE &amp; DATA</p>
+          <h1 id="hero-title">Ideas into<br><span class="highlight">useful</span> things<span class="hero-period">.</span></h1>
+          <div class="hero-intro">
+            <p>I’m <strong>Sevias Munashe Mbudaya</strong>, an IT student with over 3 years of experience in digital design and development. I’ve built visually compelling, functional digital solutions and still have so much to discover.</p>
+            <p>Right now I’m exploring where I fit best in tech—machine learning, full-stack, or something I haven’t tried yet. What stays constant: thoughtful, curious, and committed to doing good work.</p>
+          </div>
+          <div class="hero-actions">
+            <a class="button button-dark" href="#work">Explore my work <span aria-hidden="true">↓</span></a>
+            <a class="text-link" href="https://github.com/SeviasM" target="_blank" rel="noreferrer">GitHub profile <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="https://www.linkedin.com/in/sevias-mbudaya-99055b393/" target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <aside class="hero-note" aria-label="Portfolio overview">
+          <div class="note-top"><span class="dot-label">CURRENTLY EXPLORING</span><span class="note-star" aria-hidden="true">✳</span></div>
+          <p class="note-large">Building at the intersection of <span>people</span> &amp; systems.</p>
+          <div class="note-bottom"><span>FLUTTER / DATA / PRODUCT</span><span>01 — 02</span></div>
+          <div class="note-grid" aria-hidden="true"></div>
+        </aside>
+        <div class="hero-index dot-label"><span>PORTFOLIO</span><span>SELECTED WORK</span><span>SCROLL TO EXPLORE ↓</span></div>
+      </section>
+
+      <section class="work-section" id="work" aria-labelledby="work-title">
+        <div class="wrap">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow"><span class="section-number">01</span> SELECTED WORK</p>
+              <h2 id="work-title">A couple of things<br> I’ve been building<span class="hero-period">.</span></h2>
+            </div>
+            <p class="section-summary">Different problems, different tools — both made to turn complex information into something easier to use.</p>
+          </div>
+
+          <article class="project-card project-health">
+            <div class="project-visual">
+              <img src="assets/smarthealth-monitor.png" alt="Illustrative medical monitor displaying a patient heart-rate trace; this is a project visual, not a SmartHealth app screenshot." loading="lazy">
+              <span class="visual-caption dot-label">PROJECT VISUAL · NOT AN APP SCREEN</span>
+              <span class="visual-index dot-label">01 / MOBILE</span>
+            </div>
+            <div class="project-content">
+              <div class="project-kicker"><span class="tag">FLUTTER · DART</span><span class="status-tag">PROTOTYPE</span></div>
+              <h3>SmartHealth<span class="hero-period">.</span></h3>
+              <p class="project-subtitle">Medical aid, made easier to follow.</p>
+              <p class="project-description">A Flutter prototype for medical-aid members to check plan details, track claims by status, submit a claim, and review notifications. Form validation, sample data, and a mobile-friendly Material interface bring the main journeys together.</p>
+              <div class="project-facts">
+                <div><span class="fact-label">MY FOCUS</span><span>Mobile UI, local persistence, data models &amp; claims flows</span></div>
+                <div><span class="fact-label">BUILT WITH</span><span>Flutter, Dart, SQLite (sqflite)</span></div>
+              </div>
+              <div class="project-note"><span aria-hidden="true">↳</span><p>Demo only: authentication and data are local, there’s no production backend, and the document picker is mocked. Not a production healthcare system.</p></div>
+              <div class="project-actions">
+                <a class="button button-live" href="demos/smarthealth.html">Go to live preview <span aria-hidden="true">↗</span></a>
+                <a class="button button-source" href="https://github.com/SeviasM/compmodel/tree/main/flutter" target="_blank" rel="noreferrer">Go to source code <span aria-hidden="true">↗</span></a>
+              </div>
+              <p class="demo-status">Browser preview with fictional sample data; not the Flutter app.</p>
+            </div>
+          </article>
+
+          <article class="project-card project-loan">
+            <div class="project-visual">
+              <img src="assets/loan-risk.png" alt="Illustrative financial image of stacked coins, a percent symbol, and a blurred market chart; not a simulator result." loading="lazy">
+              <span class="visual-caption dot-label">PROJECT VISUAL · NOT A SIMULATION RESULT</span>
+              <span class="visual-index dot-label">02 / DATA</span>
+            </div>
+            <div class="project-content">
+              <div class="project-kicker"><span class="tag">PYTHON · MONTE CARLO</span><span class="status-tag status-review">EDUCATIONAL PROTOTYPE</span></div>
+              <h3>Loan Portfolio<br>Risk Simulator<span class="hero-period">.</span></h3>
+              <p class="project-subtitle">Exploring possible losses across a loan book.</p>
+              <p class="project-description">A probability-based loan-loss simulation with sample data and a web interface. In each scenario, defaults are sampled using loan-level probabilities; each default contributes the loan amount less its recovery, and those losses are combined into a portfolio total.</p>
+              <div class="metric-strip" aria-label="Example risk metrics">
+                <div><strong>Mean</strong><span>Average simulated loss</span></div>
+                <div><strong>95% / 99%</strong><span>Loss VaR percentiles</span></div>
+                <div><strong>Scenarios</strong><span>Repeated outcomes</span></div>
+              </div>
+              <div class="project-facts">
+                <div><span class="fact-label">MY FOCUS</span><span>Simulation, risk metrics &amp; analytical visualization</span></div>
+                <div><span class="fact-label">BUILT WITH</span><span>Python, NumPy, pandas, Flask, HTML, CSS, JavaScript, Chart.js</span></div>
+              </div>
+              <div class="project-note"><span aria-hidden="true">↳</span><p>VaR is the selected percentile of simulated portfolio losses—not a maximum-loss estimate. Results depend on model assumptions. The repository’s Flask route needs verification: it references undefined variables, while the page also has a browser-side simulation. Not financial advice.</p></div>
+              <div class="project-actions">
+                <a class="button button-live" href="demos/loan-simulator.html">Go to live demo <span aria-hidden="true">↗</span></a>
+                <a class="button button-source" href="https://github.com/SeviasM/Loss-Calculation-using-monte-carlo" target="_blank" rel="noreferrer">Go to source code <span aria-hidden="true">↗</span></a>
+              </div>
+              <p class="demo-status">Interactive browser demo; separate from the repository’s unverified Flask route.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="about-section wrap" id="about" aria-labelledby="about-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow"><span class="section-number">02</span> A LITTLE ABOUT ME</p>
+            <h2 id="about-title">Curiosity, with<br>a practical side<span class="hero-period">.</span></h2>
+          </div>
+          <div class="about-copy">
+            <p>I’m an IT student with over three years of experience in digital design and development. I’ve built visually compelling, functional digital solutions—and still have so much to discover.</p>
+            <p class="muted">I’m exploring where I fit best in tech: machine learning, full-stack development, or something I haven’t tried yet. What stays constant is being thoughtful, curious, and committed to doing good work.</p>
+          </div>
+        </div>
+        <div class="skill-row" aria-label="Areas explored">
+          <span class="dot-label">AREAS I’VE EXPLORED</span>
+          <div class="skill-list"><span>Mobile UI</span><span>SQLite</span><span>Data analysis</span><span>Simulation</span><span>Risk metrics</span><span>Web interfaces</span></div>
+        </div>
+      </section>
+
+      <section class="contact-section" id="contact" aria-labelledby="contact-title">
+        <div class="wrap contact-inner">
+          <p class="eyebrow"><span class="section-number">03</span> NEXT UP</p>
+          <h2 id="contact-title">Have a good<br>problem in mind<span class="hero-period">?</span></h2>
+          <p>I’m always interested in thoughtful ideas and new things to learn. Send me a message or reach me directly.</p>
+          <div class="contact-details">
+            <a class="contact-detail" href="tel:+263781530936"><span class="dot-label">PHONE</span><span>+263 78 153 0936</span><span aria-hidden="true">↗</span></a>
+            <a class="contact-detail" href="mailto:mbudayasevias@gmail.com"><span class="dot-label">EMAIL</span><span>mbudayasevias@gmail.com</span><span aria-hidden="true">↗</span></a>
+            <a class="contact-detail" href="https://www.linkedin.com/in/sevias-mbudaya-99055b393/" target="_blank" rel="noreferrer"><span class="dot-label">LINKEDIN</span><span>Sevias Munashe Mbudaya</span><span aria-hidden="true">↗</span></a>
+          </div>
+          <form class="contact-form" id="contact-form">
+            <div class="form-heading">
+              <span class="dot-label">SEND A MESSAGE</span>
+              <p>Your email app will open with your message ready to send.</p>
+            </div>
+            <div class="form-grid">
+              <label>Your name<input name="name" autocomplete="name" placeholder="Your name" required></label>
+              <label>Your email<input name="email" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+              <label class="form-subject">Subject<input name="subject" placeholder="What would you like to discuss?" required></label>
+              <label class="form-message">Message<textarea name="message" rows="5" placeholder="Tell me a little about it..." required></textarea></label>
+            </div>
+            <button class="button button-dark" type="submit">Open email to send <span aria-hidden="true">↗</span></button>
+            <p class="form-fallback">Prefer email? <a href="mailto:mbudayasevias@gmail.com">mbudayasevias@gmail.com</a></p>
+          </form>
+          <span class="contact-stamp dot-label" aria-hidden="true">LET’S MAKE<br>IT USEFUL ✳</span>
+        </div>
+      </section>
+    </main>
+
+    <footer class="wrap footer">
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">SM</span><span>Sevias Mbudaya<span class="brand-period">.</span></span></a>
+      <span class="dot-label">MADE WITH INTENTION · © <span id="year">2026</span></span>
+      <a href="mailto:mbudayasevias@gmail.com">Email me ↗</a>
+    </footer>
+  </body>
+</html>
