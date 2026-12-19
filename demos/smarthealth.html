@@ -5,7 +5,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#ffffff">
     <meta name="description" content="A browser-based SmartHealth concept preview with fictional sample data.">
-    <title>SmartHealth Preview — Sevias Mbudaya</title>
+    <title>SmartHealth Preview — Sevias Munashe Mbudaya</title>
+
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23548cff'/%3E%3Ctext x='16' y='21' font-family='sans-serif' font-weight='900' font-size='13' text-anchor='middle' fill='%23050505'%3ESM%3C/text%3E%3C/svg%3E">
+
+    <!-- Pre-render Theme Initialization -->
+    <script>
+      (function() {
+        try {
+          var saved = localStorage.getItem("sm_portfolio_theme");
+          if (saved === "dark" || saved === "blue" || saved === "light") {
+            document.documentElement.dataset.theme = saved;
+          } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+            document.documentElement.dataset.theme = "dark";
+          }
+        } catch (e) {}
+      })();
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Doto:wght@700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -15,8 +32,15 @@
   <body>
     <header class="demo-topbar">
       <div class="demo-wrap demo-topbar-inner">
-        <a class="demo-brand" href="../index.html"><span class="demo-mark">SM</span> Sevias Mbudaya<span aria-hidden="true">.</span></a>
-        <a class="back-link" href="../index.html#work">← Back to portfolio</a>
+        <a class="demo-brand" href="../index.html"><span class="demo-mark">SM</span> Sevias Munashe Mbudaya<span aria-hidden="true">.</span></a>
+        <div class="demo-nav-right">
+          <div class="demo-theme-switch" role="group" aria-label="Choose a color theme">
+            <button type="button" data-set-theme="light" aria-pressed="true" aria-label="Light theme" title="Light theme">L</button>
+            <button type="button" data-set-theme="dark" aria-pressed="false" aria-label="Dark theme" title="Dark theme">D</button>
+            <button type="button" data-set-theme="blue" aria-pressed="false" aria-label="Blue theme" title="Blue theme">B</button>
+          </div>
+          <a class="back-link" href="../index.html#work">← Back to portfolio</a>
+        </div>
       </div>
     </header>
     <main class="demo-wrap demo-main">
@@ -25,12 +49,17 @@
           <p class="demo-eyebrow">SMARTHEALTH · CONCEPT PREVIEW</p>
           <h1>Health cover,<br>at a glance<span style="color:#548cff">.</span></h1>
         </div>
-        <p>Explore a small browser mock-up of the member experience: plan overview, claim statuses, and a sample claim-submission flow.</p>
+        <p>Explore an interactive browser prototype of the member experience: plan overview, filtered claim statuses, real-time submission, and notification updates.</p>
       </div>
-      <div class="demo-banner"><strong>Prototype preview:</strong> fictional sample information only. This is not the Flutter app, does not save to a server, and is not for real medical or insurance claims.</div>
+      <div class="demo-banner">
+        <strong>Prototype preview:</strong> fictional sample information only. This is an interactive web showcase of the Flutter mobile architecture, local state management, and claims flows.
+      </div>
       <section class="member-card" aria-label="Sample membership card">
         <div class="member-top"><span class="member-brand">smarthealth<span style="color:#548cff">.</span></span><span class="member-plan">MEMBER PLAN · SAMPLE</span></div>
-        <div><p class="member-name">Alex Moyo</p><div class="member-bottom"><span class="member-number">Member ID · SH-2048-015</span><span class="member-cover">Annual limit <strong>$2,400</strong></span></div></div>
+        <div>
+          <p class="member-name">Alex Moyo</p>
+          <div class="member-bottom"><span class="member-number">Member ID · SH-2048-015</span><span class="member-cover">Annual limit <strong>$2,400</strong></span></div>
+        </div>
       </section>
       <div class="health-summary" aria-label="Sample claims summary">
         <div class="summary-tile"><span>All claims</span><strong id="all-count">3</strong></div>
@@ -46,14 +75,13 @@
           <button type="button" role="tab" id="tab-updates" aria-selected="false" aria-controls="activity-panel" data-view="updates">Updates</button>
         </div>
         <div id="activity-panel" role="tabpanel" aria-labelledby="tab-claims">
-          <div class="claim-list" id="claim-list">
-            <div class="claim-row" data-status="review"><div><strong>Dental check-up</strong><small>Jul 8, 2026 · CL-1032</small></div><span class="claim-amount">$120.00</span><span class="claim-status review">In review</span></div>
-            <div class="claim-row" data-status="approved"><div><strong>Pharmacy visit</strong><small>Jun 21, 2026 · CL-1024</small></div><span class="claim-amount">$48.50</span><span class="claim-status approved">Approved</span></div>
-            <div class="claim-row" data-status="processing"><div><strong>General consultation</strong><small>Jun 2, 2026 · CL-1011</small></div><span class="claim-amount">$75.00</span><span class="claim-status">Processing</span></div>
-          </div>
+          <!-- Dynamically populated -->
         </div>
       </section>
-      <footer class="demo-footer"><span>SmartHealth concept preview · fictional sample data</span><a href="https://github.com/SeviasM/compmodel/tree/main/flutter" target="_blank" rel="noreferrer">View Flutter source ↗</a></footer>
+      <footer class="demo-footer">
+        <span>SmartHealth concept preview · fictional sample data</span>
+        <a href="https://github.com/SeviasM/compmodel/tree/main/flutter" target="_blank" rel="noreferrer">View Flutter source ↗</a>
+      </footer>
     </main>
   </body>
 </html>

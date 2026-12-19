@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="description" content="An interactive browser preview of SAIS (Stock Audit &amp; Intelligence System) deterministic audit rules, configurable approval limits, SoD checks, and triage workflow.">
+    <title>SAIS Audit Preview — Sevias Munashe Mbudaya</title>
+
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23548cff'/%3E%3Ctext x='16' y='21' font-family='sans-serif' font-weight='900' font-size='13' text-anchor='middle' fill='%23050505'%3ESM%3C/text%3E%3C/svg%3E">
+
+    <!-- Pre-render Theme Initialization -->
+    <script>
+      (function() {
+        try {
+          var saved = localStorage.getItem("sm_portfolio_theme");
+          if (saved === "dark" || saved === "blue" || saved === "light") {
+            document.documentElement.dataset.theme = saved;
+          } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+            document.documentElement.dataset.theme = "dark";
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Doto:wght@700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="demo.css">
+    <script src="sais-audit.js" defer></script>
+  </head>
+  <body>
+    <header class="demo-topbar">
+      <div class="demo-wrap demo-topbar-inner">
+        <a class="demo-brand" href="../index.html"><span class="demo-mark">SM</span> Sevias Munashe Mbudaya<span aria-hidden="true">.</span></a>
+        <div class="demo-nav-right">
+          <div class="demo-theme-switch" role="group" aria-label="Choose a color theme">
+            <button type="button" data-set-theme="light" aria-pressed="true" aria-label="Light theme" title="Light theme">L</button>
+            <button type="button" data-set-theme="dark" aria-pressed="false" aria-label="Dark theme" title="Dark theme">D</button>
+            <button type="button" data-set-theme="blue" aria-pressed="false" aria-label="Blue theme" title="Blue theme">B</button>
+          </div>
+          <a class="back-link" href="../index.html#work">← Back to portfolio</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="demo-wrap demo-main">
+      <div class="demo-heading">
+        <div>
+          <p class="demo-eyebrow">SAIS · STOCK AUDIT &amp; INTELLIGENCE</p>
+          <h1>Stock audit &amp;<br>risk triage<span style="color:#548cff">.</span></h1>
+        </div>
+        <p>Test deterministic Segregation-of-Duties (SoD), configurable approval-limit, after-hours theft-prone, and price-variance rules for any organization.</p>
+      </div>
+
+      <div class="demo-banner">
+        <strong>Audit principle:</strong> Every automated flag, SQL exception, or anomaly score is an <strong>audit lead for human review</strong>—not proof of misconduct. Configure the approval limit or test sample transactions below; the full 9-module SAIS workspace is live on Vercel.
+      </div>
+
+      <div class="audit-kpis" aria-label="Sample audit run summary">
+        <div class="summary-tile"><span>Issues reviewed</span><strong id="audit-total">0</strong></div>
+        <div class="summary-tile"><span>High risk (&ge; 55)</span><strong id="audit-high">0</strong></div>
+        <div class="summary-tile"><span>Medium risk (30–54)</span><strong id="audit-medium">0</strong></div>
+        <div class="summary-tile"><span>Flagged value (USD)</span><strong id="audit-flagged-value">$0</strong></div>
+      </div>
+
+      <div class="sim-layout">
+        <!-- Left: Live Deterministic Rule Tester -->
+        <section class="panel" aria-labelledby="rule-tester-heading">
+          <h2 class="panel-title" id="rule-tester-heading">Test a requisition against SAIS rules</h2>
+          <p class="panel-subtitle">Policy window: 07:30–17:00 · Configurable approval limit · Price variance &gt; 20%</p>
+
+          <form class="audit-form" id="audit-tester-form">
+            <div class="audit-form-grid">
+              <label for="req-org">Organization
+                <input id="req-org" type="text" value="SAIS Audit Workspace" placeholder="Your organization name">
+              </label>
+              <label for="req-limit">Approval limit ($)
+                <input id="req-limit" type="number" min="1" step="10" value="500">
+              </label>
+              <label for="req-dept">Department
+                <select id="req-dept">
+                  <option value="ICT">ICT · Information Tech</option>
+                  <option value="EST">EST · Estates &amp; Works</option>
+                  <option value="ENG">ENG · Engineering</option>
+                  <option value="OPS">OPS · Operations</option>
+                  <option value="ADM">ADM · Administration</option>
+                </select>
+              </label>
+              <label for="req-category">Item category
+                <select id="req-category">
+                  <option value="ITE">ITE · IT Equipment (Theft-prone)</option>
+                  <option value="FUE">FUE · Fuel &amp; Lubricants (Theft-prone)</option>
+                  <option value="ELE">ELE · Electrical (Theft-prone)</option>
+                  <option value="STA">STA · Stationery</option>
+                  <option value="CLN">CLN · Cleaning Supplies</option>
+                </select>
+              </label>
+              <label for="req-qty">Quantity
+                <input id="req-qty" type="number" step="1" value="12">
+              </label>
+              <label for="req-price">Unit price ($) <small style="font-weight:500;color:var(--grey)">(Catalog: $40)</small>
+                <input id="req-price" type="number" step="0.5" min="0" value="40">
+              </label>
+              <label for="req-time">Issue time (24h)
+                <input id="req-time" type="time" value="20:45">
+              </label>
+              <label class="checkbox-label" for="req-weekend">
+                <span>Weekend issue</span>
+                <input id="req-weekend" type="checkbox">
+              </label>
+              <label for="req-requester">Requested by
+                <input id="req-requester" type="text" value="T. Moyo" placeholder="Blank triggers missing_requester">
+              </label>
+              <label for="req-approver">Approved by
+                <input id="req-approver" type="text" value="T. Moyo" placeholder="Blank triggers missing_approver">
+              </label>
+              <label class="form-span-2" for="req-issuer">Issued by
+                <input id="req-issuer" type="text" value="R. Chuma" placeholder="Stores clerk">
+              </label>
+            </div>
+
+            <div class="live-score-box" aria-live="polite">
+              <div class="live-score-header">
+                <div>
+                  <span class="dot-label" style="color:var(--grey)" id="live-org-label">SAIS AUDIT WORKSPACE · RISK SCORE</span>
+                  <div class="live-score-value"><strong id="live-score">0</strong><span>/ 100</span></div>
+                </div>
+                <span class="risk-pill" id="live-tier">Low</span>
+              </div>
+              <div class="rule-chips" id="live-rules"></div>
+            </div>
+
+            <div class="audit-form-actions">
+              <button type="submit" class="demo-button">Add to audit queue <span aria-hidden="true">+</span></button>
+              <button type="button" class="demo-button demo-button-secondary" id="reset-audit-btn">Reset sample data</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Right: Queue & Drill-down Triage -->
+        <section class="panel" aria-labelledby="queue-heading">
+          <h2 class="panel-title" id="queue-heading">Flagged issues &amp; auditor triage</h2>
+          <p class="panel-subtitle">Select any requisition to inspect SoD conflicts, triggered rules, and set triage status.</p>
+
+          <div class="filter-bar" id="audit-filter-bar" role="group" aria-label="Filter issues by risk tier">
+            <span>Tier:</span>
+            <button type="button" class="filter-pill active" data-tier="All">All</button>
+            <button type="button" class="filter-pill" data-tier="High">High</button>
+            <button type="button" class="filter-pill" data-tier="Medium">Medium</button>
+            <button type="button" class="filter-pill" data-tier="Low">Low</button>
+          </div>
+
+          <div class="audit-queue" id="audit-queue"></div>
+
+          <div class="audit-inspector" id="audit-inspector" aria-live="polite">
+            <!-- Populated by JS -->
+          </div>
+        </section>
+      </div>
+
+      <footer class="demo-footer">
+        <span>SAIS browser preview · sample simulated inventory data · decision support only</span>
+        <a href="https://msu-stock-audit.vercel.app" target="_blank" rel="noreferrer">Open full SAIS app on Vercel ↗</a>
+      </footer>
+    </main>
+  </body>
+</html>
